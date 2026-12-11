@@ -1,99 +1,133 @@
-import React, { useState } from 'react';
-import { Layout, Server, Database, Code, Terminal, Sparkles, BookOpen } from 'lucide-react';
+import React, { useState } from "react";
+import {
+  Layout,
+  Server,
+  Database,
+  Code,
+  Terminal,
+  Sparkles,
+  BookOpen,
+} from "lucide-react";
 
 export default function Skills() {
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState("all");
 
   const skillCategories = [
     {
-      id: 'frontend',
-      title: 'Frontend Development',
+      id: "frontend",
+      title: "Frontend Development",
       icon: Layout,
-      color: 'text-blue-400',
-      description: 'Building responsive, accessible interfaces and modern web layouts.',
+      color: "text-blue-400",
+      description:
+        "Building responsive, accessible interfaces and modern web layouts.",
       skills: [
-        { name: 'HTML5', status: 'practical' },
-        { name: 'CSS3', status: 'practical' },
-        { name: 'JavaScript (ES6+)', status: 'practical' },
-        { name: 'DOM Manipulation', status: 'practical' },
-        { name: 'Responsive Web Design', status: 'practical' },
-        { name: 'React', status: 'learning', note: 'Developing practical skills' },
-        { name: 'Next.js', status: 'learning', note: 'Learning foundations' },
+        { name: "HTML5", status: "practical" },
+        { name: "CSS3", status: "practical" },
+        { name: "JavaScript (ES6+)", status: "practical" },
+        { name: "DOM Manipulation", status: "practical" },
+        { name: "Responsive Web Design", status: "practical" },
+        { name: "React", status: "practical" },
+        { name: "TypeScript", status: "practical" },
+        { name: "Next.js", status: "learning", note: "Learning foundations" },
       ],
     },
     {
-      id: 'backend',
-      title: 'Backend & APIs',
+      id: "backend",
+      title: "Backend & APIs",
       icon: Server,
-      color: 'text-indigo-400',
-      description: 'Understanding server-side mechanics, routing, and HTTP services.',
+      color: "text-indigo-400",
+      description:
+        "Understanding server-side mechanics, routing, and HTTP services.",
       skills: [
-        { name: 'Node.js', status: 'learning', note: 'Learning runtime & modules' },
-        { name: 'Express.js', status: 'learning', note: 'Learning routing & middleware' },
-        { name: 'REST API Development', status: 'learning', note: 'API design principles' },
+        {
+          name: "Node.js",
+          status: "learning",
+          note: "Learning runtime & modules",
+        },
+        {
+          name: "Express.js",
+          status: "learning",
+          note: "Learning routing & middleware",
+        },
+        {
+          name: "REST API Development",
+          status: "learning",
+          note: "API design principles",
+        },
       ],
     },
     {
-      id: 'databases',
-      title: 'Databases & Storage',
+      id: "databases",
+      title: "Databases & Storage",
       icon: Database,
-      color: 'text-teal-400',
-      description: 'Data modeling, schema design, and relational query fundamentals.',
+      color: "text-teal-400",
+      description:
+        "Data modeling, schema design, and relational query fundamentals.",
       skills: [
-        { name: 'MySQL Fundamentals', status: 'practical' },
-        { name: 'Database Schema Design', status: 'practical' },
-        { name: 'Browser Local Storage', status: 'practical' },
-        { name: 'PostgreSQL', status: 'exploring', note: 'Exploring relational features' },
-        { name: 'MongoDB', status: 'exploring', note: 'Exploring document models' },
+        { name: "MySQL Fundamentals", status: "practical" },
+        { name: "Database Schema Design", status: "practical" },
+        { name: "Browser Local Storage", status: "practical" },
+        {
+          name: "PostgreSQL",
+          status: "exploring",
+          note: "Exploring relational features",
+        },
+        {
+          name: "MongoDB",
+          status: "exploring",
+          note: "Exploring document models",
+        },
       ],
     },
     {
-      id: 'programming',
-      title: 'Programming & CS Foundations',
+      id: "programming",
+      title: "Programming & CS Foundations",
       icon: Code,
-      color: 'text-purple-400',
-      description: 'Object-oriented programming, data structures, and algorithmic logic.',
+      color: "text-purple-400",
+      description:
+        "Object-oriented programming, data structures, and algorithmic logic.",
       skills: [
-        { name: 'Java', status: 'practical' },
-        { name: 'Object-Oriented Programming (OOP)', status: 'practical' },
-        { name: 'Classes & Objects', status: 'practical' },
-        { name: 'Encapsulation', status: 'practical' },
-        { name: 'Methods & Getters/Setters', status: 'practical' },
+        { name: "Java", status: "practical" },
+        { name: "Object-Oriented Programming (OOP)", status: "practical" },
+        { name: "Classes & Objects", status: "practical" },
+        { name: "Encapsulation", status: "practical" },
+        { name: "Methods & Getters/Setters", status: "practical" },
       ],
     },
     {
-      id: 'tools',
-      title: 'Developer Tools & Workflow',
+      id: "tools",
+      title: "Developer Tools & Workflow",
       icon: Terminal,
-      color: 'text-amber-400',
-      description: 'Version control, development environments, and code editors.',
+      color: "text-amber-400",
+      description:
+        "Version control, development environments, and code editors.",
       skills: [
-        { name: 'Git', status: 'practical' },
-        { name: 'GitHub', status: 'practical' },
-        { name: 'Visual Studio Code', status: 'practical' },
-        { name: 'Apache NetBeans', status: 'practical' },
+        { name: "Git", status: "practical" },
+        { name: "GitHub", status: "practical" },
+        { name: "Visual Studio Code", status: "practical" },
+        { name: "Apache NetBeans", status: "practical" },
       ],
     },
   ];
 
   const getStatusBadge = (status, note) => {
     switch (status) {
-      case 'practical':
+      case "practical":
         return (
           <span className="inline-flex items-center text-[11px] font-medium text-emerald-400">
             Practical Skill
           </span>
         );
-      case 'learning':
+      case "learning":
         return (
           <span className="inline-flex items-center text-[11px] font-medium text-blue-400">
-            {note || 'Learning'}
+            {note || "Learning"}
           </span>
         );
-      case 'exploring':
+      case "exploring":
         return (
           <span className="inline-flex items-center text-[11px] font-medium text-purple-400">
-            {note || 'Exploring'}
+            {note || "Exploring"}
           </span>
         );
       default:
@@ -104,7 +138,6 @@ export default function Skills() {
   return (
     <section id="skills" className="py-20 bg-[#0b0f19] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2">
@@ -115,7 +148,9 @@ export default function Skills() {
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto rounded-full mb-6" />
           <p className="text-sm sm:text-base text-slate-300">
-            A transparent overview of my current practical capabilities alongside technologies I am actively studying as an aspiring full-stack developer.
+            A transparent overview of my current practical capabilities
+            alongside technologies I am actively studying as an aspiring
+            full-stack developer.
           </p>
         </div>
 
@@ -123,12 +158,16 @@ export default function Skills() {
         <div className="flex flex-wrap items-center justify-center gap-6 mb-12 p-4 rounded-xl bg-slate-900/40 border border-slate-800 text-xs text-slate-300 max-w-2xl mx-auto">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-            <span className="font-semibold text-slate-200">Practical Skill:</span>
+            <span className="font-semibold text-slate-200">
+              Practical Skill:
+            </span>
             <span className="text-slate-400">Used in projects</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
-            <span className="font-semibold text-slate-200">Currently Learning:</span>
+            <span className="font-semibold text-slate-200">
+              Currently Learning:
+            </span>
             <span className="text-slate-400">Active coursework & study</span>
           </div>
           <div className="flex items-center gap-2">
@@ -183,7 +222,6 @@ export default function Skills() {
             );
           })}
         </div>
-
       </div>
     </section>
   );
