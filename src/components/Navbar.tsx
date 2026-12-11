@@ -1,19 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Download, FileText, ArrowRight } from 'lucide-react';
-import { downloadCVFile } from '../utils/cvDownload.js';
+import React, { useState, useEffect } from "react";
+import { Menu, X, Download, ArrowRight } from "lucide-react";
+import { downloadCVFile } from "../utils/cvDownload";
 
-export default function Navbar({ onOpenCv }) {
+interface NavbarProps {
+  onOpenCv?: () => void;
+}
+
+export default function Navbar({ onOpenCv }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Education', href: '#education' },
-    { name: 'Contact', href: '#contact' },
+    { name: "Home", href: "#home" },
+    { name: "About", href: "#about" },
+    { name: "Skills", href: "#skills" },
+    { name: "Projects", href: "#projects" },
+    { name: "Education", href: "#education" },
+    { name: "Contact", href: "#contact" },
   ];
 
   // Track scroll position for background styling and active section highlight
@@ -21,7 +25,7 @@ export default function Navbar({ onOpenCv }) {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      const sections = navLinks.map(link => link.href.substring(1));
+      const sections = navLinks.map((link) => link.href.substring(1));
       const scrollPosition = window.scrollY + 120;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -36,33 +40,36 @@ export default function Navbar({ onOpenCv }) {
       }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Prevent background scroll when mobile menu is open
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [isOpen]);
 
-  const handleNavClick = (e, href) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     e.preventDefault();
     setIsOpen(false);
     const targetElement = document.querySelector(href);
     if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+      targetElement.scrollIntoView({ behavior: "smooth" });
     }
   };
 
-  const handleCvClick = (e) => {
+  const handleCvClick = () => {
     // Trigger direct file download
     downloadCVFile();
     // Also open modal for immediate visual confirmation
@@ -71,20 +78,19 @@ export default function Navbar({ onOpenCv }) {
     }
     setIsOpen(false);
   };
-
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/20 py-3.5'
-          : 'bg-[#0b0f19]/70 backdrop-blur-sm border-b border-slate-800/40 py-5'
+          ? "bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/20 py-3.5"
+          : "bg-[#0b0f19]/70 backdrop-blur-sm border-b border-slate-800/40 py-5"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
         {/* Brand Zone */}
         <a
           href="#home"
-          onClick={(e) => handleNavClick(e, '#home')}
+          onClick={(e) => handleNavClick(e, "#home")}
           className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg p-1"
           aria-label="Remedan Usleyman Home"
         >
@@ -110,8 +116,8 @@ export default function Navbar({ onOpenCv }) {
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded px-1 ${
                   isActive
-                    ? 'text-blue-400 font-semibold'
-                    : 'text-slate-300 hover:text-white'
+                    ? "text-blue-400 font-semibold"
+                    : "text-slate-300 hover:text-white"
                 }`}
               >
                 {link.name}
@@ -180,8 +186,8 @@ export default function Navbar({ onOpenCv }) {
                     onClick={(e) => handleNavClick(e, link.href)}
                     className={`flex items-center justify-between py-3 px-3 rounded-lg text-base font-medium transition-colors ${
                       isActive
-                        ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20'
-                        : 'text-slate-200 hover:bg-slate-800/60 hover:text-white'
+                        ? "bg-blue-600/10 text-blue-400 border border-blue-500/20"
+                        : "text-slate-200 hover:bg-slate-800/60 hover:text-white"
                     }`}
                   >
                     <span>{link.name}</span>

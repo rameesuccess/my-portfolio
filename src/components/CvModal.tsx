@@ -1,9 +1,22 @@
-import React, { useState } from 'react';
-import { Download, X, ExternalLink, Printer, Check, FileText, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
-import { downloadCVFile } from '../utils/cvDownload.js';
+import React, { useState } from "react";
+import {
+  Download,
+  X,
+  ExternalLink,
+  Check,
+  FileText,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import { downloadCVFile } from "../utils/cvDownload";
 
-export default function CvModal({ isOpen, onClose }) {
-  const [currentPage, setCurrentPage] = useState(1);
+interface CvModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function CvModal({ isOpen, onClose }: CvModalProps) {
+  const [currentPage, setCurrentPage] = useState<1 | 2>(1);
   const [downloading, setDownloading] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
@@ -17,13 +30,6 @@ export default function CvModal({ isOpen, onClose }) {
     setTimeout(() => setDownloadSuccess(false), 3000);
   };
 
-  const handlePrint = () => {
-    const printWindow = window.open('/Remedan_Usleyman_CV.pdf', '_blank');
-    if (printWindow) {
-      printWindow.focus();
-    }
-  };
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
@@ -35,7 +41,6 @@ export default function CvModal({ isOpen, onClose }) {
 
       {/* Modal Container */}
       <div className="relative bg-[#0d1322] border border-slate-700/80 rounded-2xl max-w-4xl w-full shadow-2xl z-10 flex flex-col max-h-[92vh] overflow-hidden my-auto">
-        
         {/* Header Bar */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/60">
           <div className="flex items-center gap-3">
@@ -50,7 +55,8 @@ export default function CvModal({ isOpen, onClose }) {
                 </span>
               </h3>
               <p className="text-xs text-slate-400">
-                Curriculum Vitae · Computer Science Student · Haramaya University
+                Curriculum Vitae · Computer Science Student · Haramaya
+                University
               </p>
             </div>
           </div>
@@ -73,7 +79,7 @@ export default function CvModal({ isOpen, onClose }) {
               ) : (
                 <>
                   <Download className="w-4 h-4" />
-                  <span>{downloading ? 'Downloading...' : 'Download PDF'}</span>
+                  <span>{downloading ? "Downloading..." : "Download PDF"}</span>
                 </>
               )}
             </button>
@@ -100,8 +106,7 @@ export default function CvModal({ isOpen, onClose }) {
               <X className="w-5 h-5" />
             </button>
           </div>
-        </div>
-
+        </div>{" "}
         {/* Page Switcher Toolbar */}
         <div className="px-5 py-2.5 bg-slate-950/70 border-b border-slate-800/80 flex items-center justify-between text-xs text-slate-300">
           <div className="flex items-center gap-2">
@@ -111,8 +116,8 @@ export default function CvModal({ isOpen, onClose }) {
               onClick={() => setCurrentPage(1)}
               className={`px-3 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                 currentPage === 1
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-slate-800 text-slate-300 hover:text-white'
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "bg-slate-800 text-slate-300 hover:text-white"
               }`}
             >
               Page 1 (Profile & Skills)
@@ -122,8 +127,8 @@ export default function CvModal({ isOpen, onClose }) {
               onClick={() => setCurrentPage(2)}
               className={`px-3 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                 currentPage === 2
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-slate-800 text-slate-300 hover:text-white'
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "bg-slate-800 text-slate-300 hover:text-white"
               }`}
             >
               Page 2 (References)
@@ -140,7 +145,9 @@ export default function CvModal({ isOpen, onClose }) {
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="px-2 font-mono text-slate-400">{currentPage} / 2</span>
+            <span className="px-2 font-mono text-slate-400">
+              {currentPage} / 2
+            </span>
             <button
               type="button"
               onClick={() => setCurrentPage(2)}
@@ -152,7 +159,6 @@ export default function CvModal({ isOpen, onClose }) {
             </button>
           </div>
         </div>
-
         {/* Document Display Area */}
         <div className="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-950/90 flex justify-center items-start">
           <div className="max-w-2xl w-full bg-white rounded-lg shadow-2xl overflow-hidden border border-slate-700/50">
@@ -171,10 +177,15 @@ export default function CvModal({ isOpen, onClose }) {
             )}
           </div>
         </div>
-
         {/* Footer Info */}
         <div className="px-5 py-3 border-t border-slate-800 bg-slate-900/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
-          <span>Official document: <code className="text-slate-300 font-mono">Remedan_Usleyman_CV.pdf</code> (205 KB)</span>
+          <span>
+            Official document:{" "}
+            <code className="text-slate-300 font-mono">
+              Remedan_Usleyman_CV.pdf
+            </code>{" "}
+            (205 KB)
+          </span>
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -185,7 +196,6 @@ export default function CvModal({ isOpen, onClose }) {
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );

@@ -1,16 +1,15 @@
-import React, { useState } from 'react';
-import Navbar from './components/Navbar.jsx';
-import Hero from './components/Hero.jsx';
-import About from './components/About.jsx';
-import Skills from './components/Skills.jsx';
-import Projects from './components/Projects.jsx';
-import Education from './components/Education.jsx';
-import LearningJourney from './components/LearningJourney.jsx';
-import Contact from './components/Contact.jsx';
-import Footer from './components/Footer.jsx';
-import CvModal from './components/CvModal.jsx';
-import { FileText, Download } from 'lucide-react';
-import { downloadCVFile } from './utils/cvDownload.js';
+import React, { useState } from "react";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import Education from "./components/Education";
+import LearningJourney from "./components/LearningJourney";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import CvModal from "./components/CvModal";
+import { FileText } from "lucide-react";
 
 export default function App() {
   const [showCvModal, setShowCvModal] = useState(false);
@@ -52,10 +51,7 @@ export default function App() {
       </div>
 
       {/* High-Resolution Interactive CV Modal */}
-      <CvModal
-        isOpen={showCvModal}
-        onClose={() => setShowCvModal(false)}
-      />
+      <CvModal isOpen={showCvModal} onClose={() => setShowCvModal(false)} />
     </div>
   );
 }

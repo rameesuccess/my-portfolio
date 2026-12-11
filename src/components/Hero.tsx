@@ -1,23 +1,34 @@
-import React from 'react';
-import { ArrowDown, Download, Mail, ExternalLink, Code2, Sparkles, MapPin, GraduationCap, Eye } from 'lucide-react';
-import { downloadCVFile } from '../utils/cvDownload.js';
+import React from "react";
+import {
+  ArrowDown,
+  Download,
+  Mail,
+  Code2,
+  MapPin,
+  GraduationCap,
+  Eye,
+} from "lucide-react";
+import { downloadCVFile } from "../utils/cvDownload";
 
-export default function Hero({ onOpenCv }) {
-  const scrollTo = (id) => {
+interface HeroProps {
+  onOpenCv?: () => void;
+}
+
+export default function Hero({ onOpenCv }: HeroProps) {
+  const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
-  const handleDownloadCv = (e) => {
+  const handleDownloadCv = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     downloadCVFile();
     if (onOpenCv) {
       onOpenCv();
     }
   };
-
   return (
     <section
       id="home"
@@ -35,10 +46,8 @@ export default function Hero({ onOpenCv }) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
           {/* Left Column: Typographic Hierarchy & Actions (col-span-7) */}
           <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
-            
             {/* Status indicator: Open to Opportunities */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-blue-950/60 border border-blue-800/60 text-xs font-medium text-blue-300 mb-6 shadow-sm">
               <span className="relative flex h-2 w-2">
@@ -65,7 +74,10 @@ export default function Hero({ onOpenCv }) {
 
             {/* Introduction Description */}
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">
-              I'm a Computer Science student passionate about building modern web experiences and practical applications. I enjoy solving problems, learning new technologies, and turning ideas into useful digital products.
+              I'm a Computer Science student passionate about building modern
+              web experiences and practical applications. I enjoy solving
+              problems, learning new technologies, and turning ideas into useful
+              digital products.
             </p>
 
             {/* Location & Academic Affiliation Badges */}
@@ -91,7 +103,7 @@ export default function Hero({ onOpenCv }) {
               {/* Button 1: View My Projects */}
               <button
                 type="button"
-                onClick={() => scrollTo('projects')}
+                onClick={() => scrollTo("projects")}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer"
               >
                 <span>View My Projects</span>
@@ -101,7 +113,7 @@ export default function Hero({ onOpenCv }) {
               {/* Button 2: Contact Me */}
               <button
                 type="button"
-                onClick={() => scrollTo('contact')}
+                onClick={() => scrollTo("contact")}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 cursor-pointer"
               >
                 <Mail className="w-4 h-4 text-blue-400" />
@@ -118,13 +130,11 @@ export default function Hero({ onOpenCv }) {
                 <span>Download CV</span>
               </button>
             </div>
-
           </div>
 
           {/* Right Column: Profile Image Visual (col-span-5) */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <div className="relative group max-w-sm w-full">
-              
               {/* Outer decorative halo ring */}
               <div
                 className="absolute -inset-1.5 bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 rounded-3xl blur-lg opacity-40 group-hover:opacity-60 transition duration-500"
@@ -148,7 +158,9 @@ export default function Hero({ onOpenCv }) {
                 <div className="pt-3 pb-1 px-2 flex items-center justify-between text-xs text-slate-400">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-blue-500" />
-                    <span className="font-medium text-slate-300">Remedan Usleyman</span>
+                    <span className="font-medium text-slate-300">
+                      Remedan Usleyman
+                    </span>
                   </div>
                   <button
                     type="button"
@@ -160,10 +172,8 @@ export default function Hero({ onOpenCv }) {
                   </button>
                 </div>
               </div>
-
             </div>
           </div>
-
         </div>
       </div>
     </section>

@@ -1,18 +1,25 @@
-import React, { useState } from "react";
-import {
-  Layout,
-  Server,
-  Database,
-  Code,
-  Terminal,
-  Sparkles,
-  BookOpen,
-} from "lucide-react";
+import React from "react";
+import { Layout, Server, Database, Code, Terminal } from "lucide-react";
+
+type SkillStatus = "practical" | "learning" | "exploring";
+
+interface Skill {
+  name: string;
+  status: SkillStatus;
+  note?: string;
+}
+
+interface SkillCategory {
+  id: string;
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+  color: string;
+  description: string;
+  skills: Skill[];
+}
 
 export default function Skills() {
-  const [filter, setFilter] = useState("all");
-
-  const skillCategories = [
+  const skillCategories: SkillCategory[] = [
     {
       id: "frontend",
       title: "Frontend Development",
@@ -110,7 +117,7 @@ export default function Skills() {
     },
   ];
 
-  const getStatusBadge = (status, note) => {
+  const getStatusBadge = (status: SkillStatus, note?: string) => {
     switch (status) {
       case "practical":
         return (
@@ -134,7 +141,6 @@ export default function Skills() {
         return null;
     }
   };
-
   return (
     <section id="skills" className="py-20 bg-[#0b0f19] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
