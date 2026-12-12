@@ -33,48 +33,50 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative isolate overflow-hidden py-24 sm:py-32 bg-[#080808] border-y border-white/[0.07]"
+      className="relative isolate overflow-hidden border-y border-[var(--border-color)] bg-[var(--page-bg)] py-14 transition-colors duration-300 sm:py-16"
     >
-      {/* Background grid */}
+      {/* Background Grid */}
       <div
-        className="absolute inset-0 -z-10 opacity-[0.12]"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-50"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px)
+            linear-gradient(var(--grid-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+            radial-gradient(circle, var(--grid-dot) 1px, transparent 1.5px)
           `,
-          backgroundSize: "48px 48px",
+          backgroundSize: "36px 36px",
+          backgroundPosition: "center",
           maskImage:
-            "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+            "linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)",
         }}
       />
 
-      {/* Blue ambient lighting */}
-      <div className="absolute -top-40 -left-40 -z-10 w-[450px] h-[450px] rounded-full bg-blue-600/[0.08] blur-[140px]" />
+      {/* Orange Ambient Lighting */}
+      <div className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[350px] w-[350px] rounded-full bg-orange-500/[0.07] blur-[120px]" />
 
-      <div className="absolute bottom-0 -right-40 -z-10 w-[450px] h-[450px] rounded-full bg-cyan-500/[0.05] blur-[140px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 -z-10 h-[350px] w-[350px] rounded-full bg-amber-500/[0.05] blur-[120px]" />
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section heading */}
-        <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/20 bg-blue-500/[0.06] text-blue-400 text-xs font-semibold uppercase tracking-[0.18em] mb-6">
-            <Sparkles size={14} />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section Heading */}
+        <div className="mb-9">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
+            <Sparkles size={13} />
             Portfolio
           </div>
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-5">
-            Selected <span className="text-blue-400">Projects.</span>
+          <h2 className="mb-3 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
+            Selected <span className="text-[var(--accent)]">Projects.</span>
           </h2>
 
-          <p className="max-w-2xl text-base sm:text-lg text-slate-400 leading-relaxed">
+          <p className="max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
             A collection of projects, experiments and applications built through
             learning, creativity and problem solving.
           </p>
         </div>
 
-        {/* Project category navigation */}
-        <div className="mb-12">
-          <div className="flex flex-wrap items-center gap-3">
+        {/* Project Category Navigation */}
+        <div className="mb-8">
+          <div className="flex flex-wrap items-center gap-2">
             {categories.map((category) => {
               const isActive = activeCategory === category;
 
@@ -84,23 +86,11 @@ export default function Projects() {
                   type="button"
                   onClick={() => setActiveCategory(category)}
                   aria-pressed={isActive}
-                  className={`
-                    px-5 py-3
-                    rounded-full
-                    text-sm
-                    font-semibold
-                    whitespace-nowrap
-                    border
-                    transition-all
-                    duration-300
-                    cursor-pointer
-
-                    ${
-                      isActive
-                        ? "bg-white text-black border-white shadow-[0_0_25px_rgba(59,130,246,0.15)]"
-                        : "bg-[#111111] text-slate-400 border-white/[0.09] hover:text-white hover:border-blue-500/50 hover:bg-blue-500/[0.06]"
-                    }
-                  `}
+                  className={`cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-2 text-[10px] font-semibold transition-all duration-300 sm:px-4 sm:text-xs ${
+                    isActive
+                      ? "border-orange-500 bg-orange-500 text-white shadow-md shadow-orange-500/20"
+                      : "border-[var(--border-color)] bg-[var(--card-bg)] text-[var(--text-secondary)] hover:border-orange-500/50 hover:text-[var(--accent)]"
+                  }`}
                 >
                   {category}
                 </button>
@@ -109,18 +99,18 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Projects display */}
+        {/* Projects Display */}
         {filteredProjects.length > 0 ? (
           <div key={activeCategory} className="animate-projects">
-            {/* Featured project: only in All Projects */}
+            {/* Featured Project */}
             {showFeatured && filteredProjects[0] && (
-              <div className="mb-8">
+              <div className="mb-6">
                 <FeaturedProjectCard project={filteredProjects[0]} />
               </div>
             )}
 
-            {/* Remaining projects */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Remaining Projects */}
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {(showFeatured
                 ? filteredProjects.slice(1)
                 : filteredProjects
@@ -130,30 +120,30 @@ export default function Projects() {
             </div>
           </div>
         ) : (
-          /* Empty category state */
-          <div className="py-24 text-center rounded-3xl border border-white/[0.08] bg-white/[0.02]">
-            <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
-              <ArrowUpRight className="w-7 h-7 text-blue-400" />
+          /* Empty Category State */
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] py-16 text-center">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-orange-500/20 bg-orange-500/10">
+              <ArrowUpRight className="h-6 w-6 text-[var(--accent)]" />
             </div>
 
-            <h3 className="text-xl font-bold text-white mb-3">
+            <h3 className="mb-2 text-lg font-bold text-[var(--text-primary)]">
               Projects Coming Soon
             </h3>
 
-            <p className="text-slate-400 text-sm">
+            <p className="mx-auto max-w-md px-4 text-xs leading-relaxed text-[var(--text-secondary)]">
               I'm currently working on projects in this category. Check back
               soon!
             </p>
           </div>
         )}
 
-        {/* Bottom decoration */}
-        <div className="mt-16 flex items-center justify-center gap-3">
-          <span className="w-12 h-px bg-gradient-to-r from-transparent to-blue-500/50" />
+        {/* Bottom Decoration */}
+        <div className="mt-12 flex items-center justify-center gap-3">
+          <span className="h-px w-12 bg-gradient-to-r from-transparent to-orange-500/50" />
 
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+          <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
 
-          <span className="w-12 h-px bg-gradient-to-l from-transparent to-blue-500/50" />
+          <span className="h-px w-12 bg-gradient-to-l from-transparent to-orange-500/50" />
         </div>
       </div>
     </section>

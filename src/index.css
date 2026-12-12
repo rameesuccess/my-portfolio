@@ -1,15 +1,61 @@
+/* =========================================
+   1. THEME COLORS
+========================================= */
 @import "tailwindcss";
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page-bg: #080b12;
+  --section-bg: #0b0f19;
+  --card-bg: #111827;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-color: #263244;
+
+  --accent: #f97316;
+  --accent-light: #fdba74;
+
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --grid-dot: rgba(249, 115, 22, 0.3);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --page-bg: #ffffff;
+  --section-bg: #f8fafc;
+  --card-bg: #ffffff;
+
+  --text-primary: #172033;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border-color: #e2e8f0;
+
+  --accent: #ea580c;
+  --accent-light: #f59e0b;
+
+  --grid-line: rgba(15, 23, 42, 0.055);
+  --grid-dot: rgba(234, 88, 12, 0.25);
+}
 
 /* =========================================
-   GLOBAL STYLES
+   2. GLOBAL STYLES
 ========================================= */
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
   }
 
   body {
+    margin: 0;
+
     font-family:
       "Plus Jakarta Sans",
       system-ui,
@@ -19,8 +65,22 @@
       Roboto,
       sans-serif;
 
-    background-color: #080b12;
-    color: #f1f5f9;
+    background-color: var(--page-bg);
+    color: var(--text-primary);
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
   }
 
   code,
@@ -32,26 +92,88 @@
       monospace;
   }
 
+  ::selection {
+    background: rgba(249, 115, 22, 0.35);
+    color: white;
+  }
+
   ::-webkit-scrollbar {
     width: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #080b12;
+    background: var(--page-bg);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #475569;
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #57cb1d;
+    background: var(--accent);
   }
 }
 
 /* =========================================
-   HERO SECTION
+   3. REUSABLE THEME STYLES
+========================================= */
+
+.theme-section {
+  background: var(--section-bg);
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.theme-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.theme-heading {
+  color: var(--text-primary);
+}
+
+.theme-body {
+  color: var(--text-secondary);
+}
+
+.theme-muted {
+  color: var(--text-muted);
+}
+
+.theme-accent {
+  color: var(--accent);
+}
+
+.theme-border {
+  border-color: var(--border-color);
+}
+
+/* =========================================
+   4. PROFESSIONAL GRID BACKGROUND
+========================================= */
+
+.technical-grid {
+  background-color: var(--section-bg);
+
+  background-image:
+    radial-gradient(circle, var(--grid-dot) 1.2px, transparent 1.5px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+
+  background-size: 32px 32px;
+  background-position: center;
+}
+
+/* =========================================
+   5. HERO SECTION
+   Always stays dark in both themes
 ========================================= */
 
 .hero-section {
@@ -61,10 +183,6 @@
   min-height: 100vh;
 }
 
-/* =========================================
-   AI NEURAL NETWORK BACKGROUND
-========================================= */
-
 .hero-background {
   position: absolute;
   inset: 0;
@@ -72,8 +190,6 @@
   z-index: 0;
   pointer-events: none;
 }
-
-/* Canvas */
 
 .hero-background canvas {
   position: absolute;
@@ -83,8 +199,6 @@
   display: block;
   opacity: 1;
 }
-
-/* Dark overlay */
 
 .hero-overlay {
   position: absolute;
@@ -97,8 +211,6 @@
     rgba(8, 11, 18, 0.3) 100%
   );
 }
-
-/* Orange ambient glow */
 
 .hero-background-glow {
   position: absolute;
@@ -115,11 +227,8 @@
   );
 
   filter: blur(75px);
-
   animation: backgroundGlow 10s ease-in-out infinite alternate;
 }
-
-/* Bottom gradient */
 
 .hero-bottom-fade {
   position: absolute;
@@ -129,7 +238,7 @@
 }
 
 /* =========================================
-   PROFILE PHOTO
+   6. PROFILE PHOTO
 ========================================= */
 
 .profile-visual {
@@ -141,8 +250,6 @@
   align-items: center;
   justify-content: center;
 }
-
-/* Profile frame */
 
 .profile-photo-frame {
   position: relative;
@@ -162,8 +269,6 @@
     0 30px 80px rgba(0, 0, 0, 0.5);
 }
 
-/* Image */
-
 .profile-photo {
   width: 100%;
   height: 100%;
@@ -180,7 +285,7 @@
 }
 
 /* =========================================
-   ANIMATED PROFILE RINGS
+   7. PROFILE ANIMATED RINGS
 ========================================= */
 
 .profile-ring {
@@ -193,7 +298,6 @@
 .profile-ring-one {
   width: 100%;
   height: 100%;
-
   animation: ringRotate 25s linear infinite;
 }
 
@@ -208,7 +312,7 @@
 }
 
 /* =========================================
-   PROFILE CAPTION
+   8. PROFILE CAPTION
 ========================================= */
 
 .profile-caption {
@@ -233,8 +337,6 @@
   backdrop-filter: blur(15px);
 }
 
-/* Status dot */
-
 .profile-status-dot {
   width: 8px;
   height: 8px;
@@ -246,38 +348,32 @@
 }
 
 /* =========================================
-   HERO BUTTONS
+   9. HERO BUTTONS
 ========================================= */
 
 .hero-primary-button {
   background: linear-gradient(110deg, #ea580c, #f59e0b);
 
   box-shadow: 0 8px 30px rgba(249, 115, 22, 0.2);
-
   transition: all 0.3s ease;
 }
 
 .hero-primary-button:hover {
   transform: translateY(-4px);
-
   box-shadow: 0 12px 35px rgba(249, 115, 22, 0.35);
 }
 
 .hero-secondary-button,
 .hero-cv-button {
   border: 1px solid rgba(148, 163, 184, 0.22);
-
   background: rgba(15, 23, 42, 0.65);
-
   transition: all 0.3s ease;
 }
 
 .hero-secondary-button:hover,
 .hero-cv-button:hover {
   transform: translateY(-4px);
-
   border-color: rgba(249, 115, 22, 0.6);
-
   background: rgba(249, 115, 22, 0.08);
 }
 
@@ -286,7 +382,7 @@
 }
 
 /* =========================================
-   HERO CONTENT ANIMATION
+   10. HERO ANIMATIONS
 ========================================= */
 
 .hero-content,
@@ -299,7 +395,7 @@
 }
 
 /* =========================================
-   KEYFRAME ANIMATIONS
+   11. KEYFRAMES
 ========================================= */
 
 @keyframes heroEntrance {
@@ -332,8 +428,96 @@
   }
 }
 
+@keyframes projectsEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portfolioFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes skills-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 10px));
+  }
+}
+
+@keyframes journey-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 6px));
+  }
+}
+
 /* =========================================
-   RESPONSIVE DESIGN
+   12. PROJECT ANIMATION
+========================================= */
+
+.animate-projects {
+  animation: projectsEntrance 0.4s ease-out both;
+}
+
+/* =========================================
+   13. FLOATING CARDS
+========================================= */
+
+.portfolio-float-card {
+  animation-name: portfolioFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* =========================================
+   14. SKILLS CONTINUOUS ANIMATION
+========================================= */
+
+.skills-marquee-track {
+  animation: skills-marquee-scroll 55s linear infinite;
+  will-change: transform;
+}
+
+.skills-marquee:hover .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+/* =========================================
+   15. LEARNING JOURNEY ANIMATION
+========================================= */
+
+.journey-marquee-track {
+  animation: journey-marquee-scroll 65s linear infinite;
+  will-change: transform;
+}
+
+.journey-marquee:hover .journey-marquee-track {
+  animation-play-state: paused;
+}
+
+/* =========================================
+   16. RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 1023px) {
@@ -382,14 +566,21 @@
 }
 
 /* =========================================
-   ACCESSIBILITY
+   17. ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .hero-content,
   .hero-image-container,
   .profile-ring,
-  .hero-background-glow {
+  .hero-background-glow,
+  .portfolio-float-card,
+  .skills-marquee-track,
+  .journey-marquee-track {
     animation: none !important;
   }
 
@@ -398,101 +589,5 @@
   .hero-cv-button,
   .profile-photo {
     transition: none !important;
-  }
-}
-/* =========================================
-   PROJECT FILTER ANIMATION
-========================================= */
-
-@keyframes projectsEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-projects {
-  animation: projectsEntrance 0.4s ease-out both;
-}
-/* Floating animation for Skills and Learning Journey cards */
-@keyframes portfolioFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-9px);
-  }
-}
-
-.portfolio-float-card {
-  animation-name: portfolioFloat;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-
-/* Stop floating when the visitor prefers reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-float-card {
-    animation: none;
-  }
-}
-/* Continuous Technical Skills Animation */
-
-.skills-marquee-track {
-  animation: skills-marquee-scroll 55s linear infinite;
-  will-change: transform;
-}
-
-.skills-marquee:hover .skills-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes skills-marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(calc(-50% - 10px));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skills-marquee-track {
-    animation: none;
-  }
-}
-/* Continuous Learning Journey Animation */
-
-.journey-marquee-track {
-  animation: journey-marquee-scroll 65s linear infinite;
-  will-change: transform;
-}
-
-.journey-marquee:hover .journey-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes journey-marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(calc(-50% - 6px));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .journey-marquee-track {
-    animation: none;
   }
 }

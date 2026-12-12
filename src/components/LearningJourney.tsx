@@ -1,105 +1,142 @@
-import React from "react";
 import { CheckCircle2, Clock, Target } from "lucide-react";
 
-export default function LearningJourney() {
-  const steps = [
-    {
-      number: "01",
-      title: "HTML & CSS Fundamentals",
-      state: "completed",
-      description:
-        "Learned semantic document layout, modern box model, flexbox, CSS grid, and responsive styling techniques.",
-      skills: ["HTML5 Semantics", "CSS Flexbox/Grid", "Responsive Breakpoints"],
-    },
-    {
-      number: "02",
-      title: "JavaScript & DOM Manipulation",
-      state: "completed",
-      description:
-        "Built interactive dynamic web logic, event handling, browser storage, arrays, and ES6+ modern features.",
-      skills: ["ES6+ Syntax", "DOM Events", "Local Storage", "Array Methods"],
-    },
-    {
-      number: "03",
-      title: "Java Object-Oriented Programming",
-      state: "completed",
-      description:
-        "Studied classes, objects, attributes, encapsulation, methods, and IDE workflows in NetBeans.",
-      skills: [
-        "OOP Principles",
-        "Encapsulation",
-        "Classes & Objects",
-        "NetBeans",
-      ],
-    },
-    {
-      number: "04",
-      title: "Git & GitHub Version Control",
-      state: "completed",
-      description:
-        "Practiced Git commits, branch management, remote repository syncing, and project versioning.",
-      skills: ["Git CLI", "GitHub Repositories", "Version Tracking"],
-    },
-    {
-      number: "05",
-      title: "MySQL & Database Design",
-      state: "current",
-      description:
-        "Exploring relational schema design, primary and foreign keys, SQL querying fundamentals, and data integrity.",
-      skills: ["Relational Schemas", "SQL Queries", "Data Modeling"],
-    },
-    {
-      number: "06",
-      title: "React & Component Architecture",
-      state: "completed",
-      description:
-        "Developing single-page applications, component hierarchies, state management with hooks, and modern frontend tooling.",
-      skills: ["React", "TypeScript", "TSX", "React Hooks"],
-    },
-    {
-      number: "07",
-      title: "Node.js & Express.js",
-      state: "upcoming",
-      description:
-        "Learning server-side JavaScript, RESTful API design, HTTP request lifecycles, and backend route handling.",
-      skills: ["Node.js Runtime", "Express Routing", "REST APIs"],
-    },
-    {
-      number: "08",
-      title: "Full-Stack Application Development",
-      state: "upcoming",
-      description:
-        "Connecting React frontends to Express APIs and relational databases for end-to-end full-stack applications.",
-      skills: [
-        "Client-Server Integration",
-        "Authentication Flow",
-        "Full Deployment",
-      ],
-    },
-  ];
+type StepState = "completed" | "current" | "upcoming";
 
-  // Duplicate the steps to create a seamless infinite animation.
+interface LearningStep {
+  number: string;
+  title: string;
+  state: StepState;
+  description: string;
+  skills: string[];
+}
+
+const steps: LearningStep[] = [
+  {
+    number: "01",
+    title: "HTML & CSS Fundamentals",
+    state: "completed",
+    description:
+      "Learned semantic document layout, modern box model, flexbox, CSS grid, and responsive styling techniques.",
+    skills: ["HTML5 Semantics", "CSS Flexbox/Grid", "Responsive Breakpoints"],
+  },
+  {
+    number: "02",
+    title: "JavaScript & DOM Manipulation",
+    state: "completed",
+    description:
+      "Built interactive dynamic web logic, event handling, browser storage, arrays, and ES6+ modern features.",
+    skills: ["ES6+ Syntax", "DOM Events", "Local Storage", "Array Methods"],
+  },
+  {
+    number: "03",
+    title: "Java Object-Oriented Programming",
+    state: "completed",
+    description:
+      "Studied classes, objects, attributes, encapsulation, methods, and IDE workflows in NetBeans.",
+    skills: [
+      "OOP Principles",
+      "Encapsulation",
+      "Classes & Objects",
+      "NetBeans",
+    ],
+  },
+  {
+    number: "04",
+    title: "Git & GitHub Version Control",
+    state: "completed",
+    description:
+      "Practiced Git commits, branch management, remote repository syncing, and project versioning.",
+    skills: ["Git CLI", "GitHub Repositories", "Version Tracking"],
+  },
+  {
+    number: "05",
+    title: "MySQL & Database Design",
+    state: "current",
+    description:
+      "Exploring relational schema design, primary and foreign keys, SQL querying fundamentals, and data integrity.",
+    skills: ["Relational Schemas", "SQL Queries", "Data Modeling"],
+  },
+  {
+    number: "06",
+    title: "React & Component Architecture",
+    state: "completed",
+    description:
+      "Developing single-page applications, component hierarchies, state management with hooks, and modern frontend tooling.",
+    skills: ["React", "TypeScript", "TSX", "React Hooks"],
+  },
+  {
+    number: "07",
+    title: "Node.js & Express.js",
+    state: "upcoming",
+    description:
+      "Learning server-side JavaScript, RESTful API design, HTTP request lifecycles, and backend route handling.",
+    skills: ["Node.js Runtime", "Express Routing", "REST APIs"],
+  },
+  {
+    number: "08",
+    title: "Full-Stack Application Development",
+    state: "upcoming",
+    description:
+      "Connecting React frontends to Express APIs and relational databases for end-to-end full-stack applications.",
+    skills: [
+      "Client-Server Integration",
+      "Authentication Flow",
+      "Full Deployment",
+    ],
+  },
+];
+
+const statusStyles: Record<StepState, string> = {
+  completed: "border-orange-500/20 bg-orange-500/10 text-[var(--accent)]",
+  current:
+    "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  upcoming:
+    "border-[var(--border-color)] bg-[var(--section-bg)] text-[var(--text-muted)]",
+};
+
+const statusLabels: Record<StepState, string> = {
+  completed: "Completed",
+  current: "Active Focus",
+  upcoming: "Upcoming",
+};
+
+export default function LearningJourney() {
+  // Duplicate the steps for continuous scrolling.
   const movingSteps = [...steps, ...steps];
 
   return (
     <section
       id="journey"
-      className="py-10 sm:py-12 bg-[#090d16] border-y border-slate-800/60 overflow-hidden"
+      className="relative overflow-hidden border-y border-[var(--border-color)] bg-[var(--section-bg)] py-12 transition-colors duration-300 sm:py-14"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Compact Heading */}
-        <div className="text-center max-w-xl mx-auto mb-7">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-400 mb-2">
-            PROGRESSION & GROWTH
+      {/* Background Grid */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-50"
+        style={{
+          backgroundImage: `
+            linear-gradient(var(--grid-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+            radial-gradient(circle, var(--grid-dot) 1px, transparent 1.5px)
+          `,
+          backgroundSize: "36px 36px",
+          backgroundPosition: "center",
+        }}
+      />
+
+      {/* Section Heading */}
+      <div className="relative z-10 mx-auto mb-7 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-xl text-center">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
+            Progression & Growth
           </p>
 
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2">
+          <h2 className="mb-3 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
             My Learning Journey
           </h2>
 
-          <div className="w-9 h-0.5 bg-blue-500 mx-auto rounded-full mb-3" />
+          <div className="mx-auto mb-4 h-1 w-12 rounded-full bg-gradient-to-r from-orange-500 to-amber-400" />
 
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
             My progression from web fundamentals to modern frontend development
             and full-stack engineering.
           </p>
@@ -107,68 +144,60 @@ export default function LearningJourney() {
       </div>
 
       {/* Continuous Moving Timeline */}
-      <div className="journey-marquee w-full overflow-hidden">
+      <div className="journey-marquee relative z-10 w-full overflow-hidden">
         <div className="journey-marquee-track flex w-max gap-3 px-1">
           {movingSteps.map((step, index) => {
             const isCompleted = step.state === "completed";
             const isCurrent = step.state === "current";
 
+            const StatusIcon = isCompleted
+              ? CheckCircle2
+              : isCurrent
+                ? Clock
+                : Target;
+
             return (
               <article
                 key={`${step.number}-${index}`}
                 aria-hidden={index >= steps.length ? true : undefined}
-                className={`w-[245px] sm:w-[260px] shrink-0 rounded-xl p-3.5 border transition-all duration-300 ${
+                className={`w-[245px] shrink-0 rounded-xl border p-3.5 transition-all duration-300 sm:w-[260px] ${
                   isCurrent
-                    ? "bg-blue-950/30 border-blue-500/50"
+                    ? "border-amber-500/40 bg-[var(--card-bg)] shadow-md shadow-amber-500/5"
                     : isCompleted
-                      ? "bg-slate-900/70 border-slate-800 hover:border-slate-600"
-                      : "bg-slate-950/50 border-slate-800/60 opacity-80"
+                      ? "border-[var(--border-color)] bg-[var(--card-bg)] hover:border-orange-500/40"
+                      : "border-[var(--border-color)] bg-[var(--card-bg)] opacity-75 hover:opacity-100"
                 }`}
               >
                 {/* Card Header */}
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="text-[9px] font-mono font-bold tracking-wider text-slate-500">
+                <div className="mb-2.5 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[9px] font-bold tracking-wider text-[var(--text-muted)]">
                     PHASE {step.number}
                   </span>
 
-                  {isCompleted && (
-                    <span className="flex items-center gap-1 text-[9px] text-emerald-400">
-                      <CheckCircle2 className="w-3 h-3" />
-                      Completed
-                    </span>
-                  )}
-
-                  {isCurrent && (
-                    <span className="flex items-center gap-1 text-[9px] text-blue-400">
-                      <Clock className="w-3 h-3" />
-                      Active Focus
-                    </span>
-                  )}
-
-                  {!isCompleted && !isCurrent && (
-                    <span className="flex items-center gap-1 text-[9px] text-slate-400">
-                      <Target className="w-3 h-3" />
-                      Upcoming
-                    </span>
-                  )}
+                  <span
+                    className={`flex items-center gap-1 text-[9px] ${statusStyles[step.state]}`}
+                  >
+                    <StatusIcon className="h-3 w-3" />
+                    {statusLabels[step.state]}
+                  </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-[13px] font-semibold text-white leading-snug mb-2 min-h-[34px]">
+                <h3 className="mb-2 min-h-[34px] text-[13px] font-bold leading-snug text-[var(--text-primary)]">
                   {step.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-[11px] text-slate-400 leading-relaxed mb-3">
+                <p className="mb-3 text-[11px] leading-relaxed text-[var(--text-secondary)]">
                   {step.description}
                 </p>
 
                 {/* Skills */}
-                <div className="pt-2.5 border-t border-slate-800/70 flex flex-wrap gap-1">
+                <div className="flex flex-wrap gap-1 border-t border-[var(--border-color)] pt-2.5">
                   {step.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="text-[9px] px-1.5 py-1 rounded bg-slate-950/80 border border-slate-800/70 text-slate-400"
+                      className="rounded-md border border-[var(--border-color)] bg-[var(--section-bg)] px-1.5 py-1 text-[9px] text-[var(--text-secondary)]"
                     >
                       {skill}
                     </span>
@@ -181,7 +210,7 @@ export default function LearningJourney() {
       </div>
 
       {/* Footer */}
-      <p className="mt-5 text-center text-[10px] sm:text-xs text-slate-500 px-4">
+      <p className="relative z-10 mt-5 px-4 text-center text-[10px] text-[var(--text-muted)] sm:text-xs">
         Continuously learning, building, and improving through practical
         projects.
       </p>

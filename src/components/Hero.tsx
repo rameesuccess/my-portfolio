@@ -9,14 +9,14 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenCv }: HeroProps) {
-  const scrollTo = (id: string) => {
+  const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
     });
   };
 
-  const handleDownloadCv = (e: MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault();
+  const handleDownloadCv = (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
 
     downloadCVFile();
     onOpenCv?.();
@@ -25,106 +25,79 @@ export default function Hero({ onOpenCv }: HeroProps) {
   return (
     <section
       id="home"
-      className="hero-section relative min-h-screen flex items-center overflow-hidden pt-28 pb-16"
+      className="hero-section relative flex min-h-screen items-center overflow-hidden pt-28 pb-16"
     >
-      {/* =================================
-          ANIMATED AI NEURAL NETWORK
-      ================================== */}
-
+      {/* Animated background */}
       <div className="hero-background" aria-hidden="true">
         <NeuralNetwork />
-
-        {/* Dark overlay for readable content */}
         <div className="hero-overlay" />
-
-        {/* Background glow */}
         <div className="hero-background-glow" />
-
-        {/* Bottom fade */}
         <div className="hero-bottom-fade" />
       </div>
 
-      {/* =================================
-          MAIN HERO CONTENT
-      ================================== */}
-
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
-          {/* LEFT SIDE: INTRODUCTION */}
-
-          <div className="lg:col-span-7 text-center lg:text-left hero-content">
-            <p className="text-sm sm:text-base font-semibold tracking-[0.3em] text-orange-400 uppercase mb-5">
+      {/* Hero content */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          {/* Introduction */}
+          <div className="hero-content text-center lg:col-span-7 lg:text-left">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-orange-400 sm:text-base">
               Hello, I'm
             </p>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-tight text-white leading-tight mb-5">
+            <h1 className="mb-5 text-5xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-8xl">
               Remedan
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-orange-500">
+              <span className="block bg-gradient-to-r from-orange-400 via-amber-300 to-orange-500 bg-clip-text text-transparent">
                 Usleyman.
               </span>
             </h1>
 
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-200 mb-6">
+            <h2 className="mb-5 text-xl font-semibold text-slate-200 sm:text-2xl lg:text-3xl">
               Aspiring Full-Stack Developer
-              <span className="text-orange-400 animate-pulse">_</span>
+              <span className="animate-pulse text-orange-400">_</span>
             </h2>
 
-            <p className="max-w-xl mx-auto lg:mx-0 text-base sm:text-lg text-slate-400 leading-relaxed mb-9">
+            <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg lg:mx-0">
               I build modern web experiences with creativity and code. Exploring
               technology, solving problems, and turning ideas into useful
               digital products.
             </p>
 
-            {/* ACTION BUTTONS */}
-
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
-              {/* Projects */}
-
+            {/* Action buttons */}
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:justify-start">
               <button
                 type="button"
-                onClick={() => scrollTo("projects")}
-                className="hero-primary-button inline-flex items-center gap-2 px-7 py-4 rounded-xl font-semibold text-sm text-white cursor-pointer"
+                onClick={() => scrollToSection("projects")}
+                className="hero-primary-button inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white sm:px-7 sm:py-4"
               >
                 Explore My Work
-                <ArrowDown className="w-4 h-4" />
+                <ArrowDown size={17} />
               </button>
-
-              {/* Contact */}
 
               <button
                 type="button"
-                onClick={() => scrollTo("contact")}
-                className="hero-secondary-button inline-flex items-center gap-2 px-7 py-4 rounded-xl font-semibold text-sm text-slate-200 cursor-pointer"
+                onClick={() => scrollToSection("contact")}
+                className="hero-secondary-button inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-200 sm:px-7 sm:py-4"
               >
-                <Mail className="w-4 h-4" />
+                <Mail size={17} />
                 Contact Me
               </button>
-
-              {/* Download CV */}
 
               <button
                 type="button"
                 onClick={handleDownloadCv}
-                className="hero-cv-button inline-flex items-center gap-2 px-7 py-4 rounded-xl font-semibold text-sm cursor-pointer"
+                className="hero-cv-button inline-flex cursor-pointer items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold sm:px-7 sm:py-4"
               >
-                <Download className="w-4 h-4" />
+                <Download size={17} />
                 Download CV
               </button>
             </div>
           </div>
 
-          {/* =================================
-              RIGHT SIDE: PROFILE PHOTO
-          ================================== */}
-
-          <div className="lg:col-span-5 flex justify-center lg:justify-end hero-image-container">
+          {/* Profile image */}
+          <div className="hero-image-container flex justify-center lg:col-span-5 lg:justify-end">
             <div className="profile-visual">
-              {/* Animated outer rings */}
-
               <div className="profile-ring profile-ring-one" />
               <div className="profile-ring profile-ring-two" />
-
-              {/* Profile photo */}
 
               <div className="profile-photo-frame">
                 <img
@@ -135,11 +108,8 @@ export default function Hero({ onOpenCv }: HeroProps) {
                 />
               </div>
 
-              {/* Photo caption */}
-
               <div className="profile-caption">
                 <span className="profile-status-dot" />
-
                 <span>Building digital experiences</span>
               </div>
             </div>

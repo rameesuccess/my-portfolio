@@ -1,227 +1,254 @@
-import React, { useState, useEffect } from "react";
-import { Menu, X, Download, ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, X, Download, ArrowRight, Sun, Moon } from "lucide-react";
+
 import { downloadCVFile } from "../utils/cvDownload";
 
 interface NavbarProps {
   onOpenCv?: () => void;
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
 }
 
-export default function Navbar({ onOpenCv }: NavbarProps) {
+export default function Navbar({
+  onOpenCv,
+  theme,
+  onToggleTheme,
+}: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // All navigation links
+  const isDark = theme === "dark";
+
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Education", href: "#education" },
-    { name: "Learning Journey", href: "#journey" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", id: "home" },
+    { name: "About", id: "about" },
+    { name: "Skills", id: "skills" },
+    { name: "Projects", id: "projects" },
+    { name: "Education", id: "education" },
+    { name: "Learning Journey", id: "journey" },
+    { name: "Contact", id: "contact" },
   ];
 
-  // Track scrolling and highlight active section
+  // Track scrolling and the active section
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 30);
 
-      const scrollPosition = window.scrollY + 150;
+      let currentSection = "home";
 
-      for (let i = navLinks.length - 1; i >= 0; i--) {
-        const sectionId = navLinks[i].href.substring(1);
-        const section = document.getElementById(sectionId);
+      navLinks.forEach((link) => {
+        const section = document.getElementById(link.id);
 
-        if (section && scrollPosition >= section.offsetTop) {
-          setActiveSection(sectionId);
-          break;
+        if (section && window.scrollY >= section.offsetTop - 150) {
+          currentSection = link.id;
         }
-      }
+      });
+
+      setActiveSection(currentSection);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll);
     handleScroll();
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Prevent background scrolling when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "unset";
+    document.body.style.overflow = isOpen ? "hidden" : "";
 
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
-  // Smooth navigation
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-  ) => {
-    e.preventDefault();
+  // Close mobile menu when screen becomes large
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1280) {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const handleNavClick = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+    });
+
+    setActiveSection(id);
     setIsOpen(false);
-
-    const targetElement = document.querySelector(href);
-
-    if (targetElement) {
-      targetElement.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
   };
 
-  // Download CV
   const handleCvClick = () => {
     downloadCVFile();
-
-    if (onOpenCv) {
-      onOpenCv();
-    }
-
+    onOpenCv?.();
     setIsOpen(false);
   };
+
+  const headerStyle = isDark
+    ? isScrolled
+      ? "border-slate-800 bg-[#080b12]/95 shadow-lg"
+      : "border-slate-800/70 bg-[#080b12]/75"
+    : isScrolled
+      ? "border-slate-200 bg-white/95 shadow-md"
+      : "border-slate-200/80 bg-white/85";
+
+  const linkStyle = (id: string) => {
+    if (activeSection === id) {
+      return "text-orange-500";
+    }
+
+    return isDark
+      ? "text-slate-300 hover:text-orange-400"
+      : "text-slate-600 hover:text-orange-600";
+  };
+
+  const themeButtonStyle = isDark
+    ? "border-slate-700 text-amber-400 hover:border-orange-500 hover:bg-slate-800"
+    : "border-slate-200 text-orange-600 hover:border-orange-400 hover:bg-orange-50";
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        isScrolled
-          ? "bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/20 py-3.5"
-          : "bg-[#0b0f19]/70 backdrop-blur-sm border-b border-slate-800/40 py-5"
-      }`}
+      className={`fixed left-0 top-0 z-50 w-full border-b backdrop-blur-xl transition-all duration-300 ${headerStyle}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-5">
+      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
         {/* Brand */}
-        <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, "#home")}
-          className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg p-1"
-          aria-label="Remedan Usleyman Home"
+        <button
+          type="button"
+          onClick={() => handleNavClick("home")}
+          aria-label="Go to homepage"
+          className="flex items-center gap-2"
         >
-          <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-black text-sm shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-200">
-            RU
+          <span className="text-2xl font-black tracking-tight">
+            <span className={isDark ? "text-white" : "text-slate-900"}>R</span>
+            <span className="text-orange-500">U</span>
+            <span className="ml-1 text-sm text-orange-500">.</span>
           </span>
-
-          <span className="text-slate-100 group-hover:text-blue-400 transition-colors">
-            Remedan Usleyman
-          </span>
-        </a>
+        </button>
 
         {/* Desktop Navigation */}
-        <nav
-          className="hidden md:flex items-center gap-4 lg:gap-6 text-xs lg:text-sm font-medium text-slate-300"
-          aria-label="Main Navigation"
-        >
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.substring(1);
+        <div className="hidden items-center gap-5 xl:flex">
+          {navLinks.map((link) => (
+            <button
+              type="button"
+              key={link.id}
+              onClick={() => handleNavClick(link.id)}
+              aria-current={activeSection === link.id ? "location" : undefined}
+              className={`relative whitespace-nowrap text-sm font-medium transition-colors duration-200 ${linkStyle(link.id)}`}
+            >
+              {link.name}
 
-            return (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded px-1 ${
-                  isActive
-                    ? "text-blue-400 font-semibold"
-                    : "text-slate-300 hover:text-white"
-                }`}
-              >
-                {link.name}
+              {activeSection === link.id && (
+                <span className="absolute -bottom-2 left-0 h-0.5 w-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400" />
+              )}
+            </button>
+          ))}
+        </div>
 
-                {isActive && (
-                  <span className="absolute bottom-0 left-1 right-1 h-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full" />
-                )}
-              </a>
-            );
-          })}
-        </nav>
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-3 xl:flex">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+            title={`Switch to ${isDark ? "light" : "dark"} mode`}
+            className={`rounded-full border p-2.5 transition-all duration-200 ${themeButtonStyle}`}
+          >
+            {isDark ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
+          </button>
 
-        {/* Desktop Download CV */}
-        <div className="hidden md:flex items-center shrink-0">
           <button
             type="button"
             onClick={handleCvClick}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-lg shadow-md shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-orange-600 hover:to-amber-600"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download CV</span>
+            <Download className="h-4 w-4" />
+            Download CV
           </button>
         </div>
 
-        {/* Mobile Buttons */}
-        <div className="flex items-center gap-2 md:hidden">
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-3 xl:hidden">
           <button
             type="button"
-            onClick={handleCvClick}
-            className="p-2 text-slate-300 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer"
-            title="Download CV"
-            aria-label="Download CV"
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+            className={`rounded-full border p-2.5 transition-colors ${themeButtonStyle}`}
           >
-            <Download className="w-5 h-5 text-blue-400" />
+            {isDark ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
           </button>
 
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition-colors"
+            aria-label={
+              isOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={isOpen}
-            aria-label="Toggle navigation menu"
+            className={`rounded-lg p-2 transition-colors ${
+              isDark
+                ? "text-white hover:bg-slate-800"
+                : "text-slate-900 hover:bg-slate-100"
+            }`}
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation */}
       {isOpen && (
-        <div className="fixed inset-0 top-[61px] z-40 md:hidden">
-          {/* Backdrop */}
-          <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setIsOpen(false)}
-            aria-hidden="true"
-          />
-
-          {/* Drawer */}
-          <div className="relative bg-[#0d1322] border-b border-slate-800 px-6 py-6 shadow-2xl flex flex-col gap-4">
-            <nav className="flex flex-col gap-1">
-              {navLinks.map((link) => {
-                const isActive = activeSection === link.href.substring(1);
-
-                return (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className={`flex items-center justify-between py-3 px-3 rounded-lg text-base font-medium transition-colors ${
-                      isActive
-                        ? "bg-blue-600/10 text-blue-400 border border-blue-500/20"
-                        : "text-slate-200 hover:bg-slate-800/60 hover:text-white"
-                    }`}
-                  >
-                    <span>{link.name}</span>
-
-                    <ArrowRight className="w-4 h-4 text-slate-500" />
-                  </a>
-                );
-              })}
-            </nav>
-
-            {/* Mobile CV Button */}
-            <div className="pt-3 border-t border-slate-800 flex flex-col gap-2.5">
+        <div
+          className={`absolute left-0 top-full w-full border-b px-6 pb-7 pt-4 shadow-2xl xl:hidden ${
+            isDark
+              ? "border-slate-800 bg-[#080b12]"
+              : "border-slate-200 bg-white"
+          }`}
+        >
+          <div className="flex flex-col gap-1">
+            {navLinks.map((link) => (
               <button
                 type="button"
-                onClick={handleCvClick}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-lg shadow-blue-600/20 transition-all text-center cursor-pointer"
+                key={link.id}
+                onClick={() => handleNavClick(link.id)}
+                className={`flex items-center justify-between rounded-lg px-4 py-3 text-left text-sm font-medium transition-colors ${
+                  activeSection === link.id
+                    ? "bg-orange-500/10 text-orange-500"
+                    : isDark
+                      ? "text-slate-300 hover:bg-slate-800"
+                      : "text-slate-700 hover:bg-slate-100"
+                }`}
               >
-                <Download className="w-4 h-4" />
-                <span>Download / View CV (PDF)</span>
+                {link.name}
+
+                {activeSection === link.id && (
+                  <ArrowRight className="h-4 w-4 text-orange-500" />
+                )}
               </button>
-            </div>
+            ))}
+
+            <button
+              type="button"
+              onClick={handleCvClick}
+              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-3 text-sm font-bold text-white transition-all hover:from-orange-600 hover:to-amber-600"
+            >
+              <Download className="h-4 w-4" />
+              Download CV
+            </button>
           </div>
         </div>
       )}
