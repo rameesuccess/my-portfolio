@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
-import Projects from "./components/Projects";
+import Projects from "./components/sections/Projects";
 import Education from "./components/Education";
 import LearningJourney from "./components/LearningJourney";
 import Contact from "./components/Contact";

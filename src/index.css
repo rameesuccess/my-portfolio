@@ -1,32 +1,498 @@
 @import "tailwindcss";
 
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #0b0f19;
+    font-family:
+      "Plus Jakarta Sans",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+
+    background-color: #080b12;
     color: #f1f5f9;
   }
 
-  code, kbd, samp, pre {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family:
+      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
   }
 
-  /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
   }
+
   ::-webkit-scrollbar-track {
-    background: #0b0f19;
+    background: #080b12;
   }
+
   ::-webkit-scrollbar-thumb {
     background: #1e293b;
     border-radius: 4px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #57cb1d;
+  }
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  background: #080b12;
+  min-height: 100vh;
+}
+
+/* =========================================
+   AI NEURAL NETWORK BACKGROUND
+========================================= */
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Canvas */
+
+.hero-background canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 1;
+}
+
+/* Dark overlay */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(8, 11, 18, 0.48) 0%,
+    rgba(8, 11, 18, 0.18) 50%,
+    rgba(8, 11, 18, 0.3) 100%
+  );
+}
+
+/* Orange ambient glow */
+
+.hero-background-glow {
+  position: absolute;
+  width: 750px;
+  height: 750px;
+  top: 5%;
+  left: 20%;
+
+  background: radial-gradient(
+    circle,
+    rgba(249, 115, 22, 0.22),
+    rgba(245, 158, 11, 0.08),
+    transparent 70%
+  );
+
+  filter: blur(75px);
+
+  animation: backgroundGlow 10s ease-in-out infinite alternate;
+}
+
+/* Bottom gradient */
+
+.hero-bottom-fade {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(to bottom, transparent 70%, #080b12 100%);
+}
+
+/* =========================================
+   PROFILE PHOTO
+========================================= */
+
+.profile-visual {
+  position: relative;
+  width: min(100%, 360px);
+  aspect-ratio: 4 / 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Profile frame */
+
+.profile-photo-frame {
+  position: relative;
+  z-index: 2;
+
+  width: 86%;
+  height: 86%;
+
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 5px;
+
+  background: linear-gradient(145deg, #fb923c, #78350f, #f59e0b);
+
+  box-shadow:
+    0 0 35px rgba(249, 115, 22, 0.2),
+    0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* Image */
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: top;
+
+  border-radius: 20px;
+  transition: transform 0.7s ease;
+}
+
+.profile-photo-frame:hover .profile-photo {
+  transform: scale(1.045);
+}
+
+/* =========================================
+   ANIMATED PROFILE RINGS
+========================================= */
+
+.profile-ring {
+  position: absolute;
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.profile-ring-one {
+  width: 100%;
+  height: 100%;
+
+  animation: ringRotate 25s linear infinite;
+}
+
+.profile-ring-two {
+  width: 112%;
+  height: 112%;
+
+  border-style: dashed;
+  border-color: rgba(245, 158, 11, 0.18);
+
+  animation: ringRotate 40s linear infinite reverse;
+}
+
+/* =========================================
+   PROFILE CAPTION
+========================================= */
+
+.profile-caption {
+  position: absolute;
+  bottom: 2%;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px 18px;
+
+  background: rgba(10, 13, 20, 0.9);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  border-radius: 12px;
+
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+
+  backdrop-filter: blur(15px);
+}
+
+/* Status dot */
+
+.profile-status-dot {
+  width: 8px;
+  height: 8px;
+
+  background: #f59e0b;
+  border-radius: 50%;
+
+  box-shadow: 0 0 12px #f97316;
+}
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.hero-primary-button {
+  background: linear-gradient(110deg, #ea580c, #f59e0b);
+
+  box-shadow: 0 8px 30px rgba(249, 115, 22, 0.2);
+
+  transition: all 0.3s ease;
+}
+
+.hero-primary-button:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 12px 35px rgba(249, 115, 22, 0.35);
+}
+
+.hero-secondary-button,
+.hero-cv-button {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+
+  background: rgba(15, 23, 42, 0.65);
+
+  transition: all 0.3s ease;
+}
+
+.hero-secondary-button:hover,
+.hero-cv-button:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(249, 115, 22, 0.6);
+
+  background: rgba(249, 115, 22, 0.08);
+}
+
+.hero-cv-button {
+  color: #fdba74;
+}
+
+/* =========================================
+   HERO CONTENT ANIMATION
+========================================= */
+
+.hero-content,
+.hero-image-container {
+  animation: heroEntrance 1.2s ease-out both;
+}
+
+.hero-image-container {
+  animation-delay: 0.2s;
+}
+
+/* =========================================
+   KEYFRAME ANIMATIONS
+========================================= */
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ringRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes backgroundGlow {
+  from {
+    transform: translate(0, 0) scale(0.9);
+    opacity: 0.7;
+  }
+
+  to {
+    transform: translate(60px, -35px) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1023px) {
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 11, 18, 0.7),
+      rgba(8, 11, 18, 0.55)
+    );
+  }
+
+  .hero-background-glow {
+    width: 400px;
+    height: 400px;
+  }
+
+  .profile-visual {
+    width: min(85%, 330px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding-top: 115px;
+  }
+
+  .hero-background canvas {
+    opacity: 0.65;
+  }
+
+  .hero-background-glow {
+    width: 280px;
+    height: 280px;
+  }
+
+  .profile-visual {
+    width: min(78%, 290px);
+  }
+
+  .hero-primary-button,
+  .hero-secondary-button,
+  .hero-cv-button {
+    padding: 13px 17px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content,
+  .hero-image-container,
+  .profile-ring,
+  .hero-background-glow {
+    animation: none !important;
+  }
+
+  .hero-primary-button,
+  .hero-secondary-button,
+  .hero-cv-button,
+  .profile-photo {
+    transition: none !important;
+  }
+}
+/* =========================================
+   PROJECT FILTER ANIMATION
+========================================= */
+
+@keyframes projectsEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-projects {
+  animation: projectsEntrance 0.4s ease-out both;
+}
+/* Floating animation for Skills and Learning Journey cards */
+@keyframes portfolioFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.portfolio-float-card {
+  animation-name: portfolioFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Stop floating when the visitor prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-float-card {
+    animation: none;
+  }
+}
+/* Continuous Technical Skills Animation */
+
+.skills-marquee-track {
+  animation: skills-marquee-scroll 55s linear infinite;
+  will-change: transform;
+}
+
+.skills-marquee:hover .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes skills-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 10px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee-track {
+    animation: none;
+  }
+}
+/* Continuous Learning Journey Animation */
+
+.journey-marquee-track {
+  animation: journey-marquee-scroll 65s linear infinite;
+  will-change: transform;
+}
+
+.journey-marquee:hover .journey-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes journey-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 6px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-marquee-track {
+    animation: none;
   }
 }

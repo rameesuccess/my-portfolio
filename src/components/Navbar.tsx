@@ -11,73 +11,81 @@ export default function Navbar({ onOpenCv }: NavbarProps) {
   const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
 
+  // All navigation links
   const navLinks = [
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
     { name: "Education", href: "#education" },
+    { name: "Learning Journey", href: "#journey" },
     { name: "Contact", href: "#contact" },
   ];
 
-  // Track scroll position for background styling and active section highlight
+  // Track scrolling and highlight active section
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      const sections = navLinks.map((link) => link.href.substring(1));
-      const scrollPosition = window.scrollY + 120;
+      const scrollPosition = window.scrollY + 150;
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section) {
-          const top = section.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(sections[i]);
-            break;
-          }
+      for (let i = navLinks.length - 1; i >= 0; i--) {
+        const sectionId = navLinks[i].href.substring(1);
+        const section = document.getElementById(sectionId);
+
+        if (section && scrollPosition >= section.offsetTop) {
+          setActiveSection(sectionId);
+          break;
         }
       }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
-  // Prevent background scroll when mobile menu is open
+  // Prevent background scrolling when mobile menu is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = isOpen ? "hidden" : "unset";
+
     return () => {
       document.body.style.overflow = "unset";
     };
   }, [isOpen]);
 
+  // Smooth navigation
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
     e.preventDefault();
     setIsOpen(false);
+
     const targetElement = document.querySelector(href);
+
     if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
+      targetElement.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     }
   };
 
+  // Download CV
   const handleCvClick = () => {
-    // Trigger direct file download
     downloadCVFile();
-    // Also open modal for immediate visual confirmation
+
     if (onOpenCv) {
       onOpenCv();
     }
+
     setIsOpen(false);
   };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
@@ -86,8 +94,8 @@ export default function Navbar({ onOpenCv }: NavbarProps) {
           : "bg-[#0b0f19]/70 backdrop-blur-sm border-b border-slate-800/40 py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
-        {/* Brand Zone */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-5">
+        {/* Brand */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "#home")}
@@ -97,18 +105,20 @@ export default function Navbar({ onOpenCv }: NavbarProps) {
           <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-black text-sm shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-200">
             RU
           </span>
+
           <span className="text-slate-100 group-hover:text-blue-400 transition-colors">
             Remedan Usleyman
           </span>
         </a>
 
-        {/* Desktop Navigation Links */}
+        {/* Desktop Navigation */}
         <nav
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+          className="hidden md:flex items-center gap-4 lg:gap-6 text-xs lg:text-sm font-medium text-slate-300"
           aria-label="Main Navigation"
         >
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.substring(1);
+
             return (
               <a
                 key={link.name}
@@ -121,6 +131,7 @@ export default function Navbar({ onOpenCv }: NavbarProps) {
                 }`}
               >
                 {link.name}
+
                 {isActive && (
                   <span className="absolute bottom-0 left-1 right-1 h-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full" />
                 )}
@@ -129,19 +140,19 @@ export default function Navbar({ onOpenCv }: NavbarProps) {
           })}
         </nav>
 
-        {/* Primary Action Button (Download CV) */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        {/* Desktop Download CV */}
+        <div className="hidden md:flex items-center shrink-0">
           <button
             type="button"
             onClick={handleCvClick}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-lg shadow-md shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-lg shadow-md shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download CV</span>
           </button>
         </div>
 
-        {/* Mobile Hamburger Toggle Button */}
+        {/* Mobile Buttons */}
         <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
@@ -152,6 +163,7 @@ export default function Navbar({ onOpenCv }: NavbarProps) {
           >
             <Download className="w-5 h-5 text-blue-400" />
           </button>
+
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
@@ -164,7 +176,7 @@ export default function Navbar({ onOpenCv }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Drawer Overlay */}
+      {/* Mobile Navigation Drawer */}
       {isOpen && (
         <div className="fixed inset-0 top-[61px] z-40 md:hidden">
           {/* Backdrop */}
@@ -174,11 +186,12 @@ export default function Navbar({ onOpenCv }: NavbarProps) {
             aria-hidden="true"
           />
 
-          {/* Drawer Menu */}
+          {/* Drawer */}
           <div className="relative bg-[#0d1322] border-b border-slate-800 px-6 py-6 shadow-2xl flex flex-col gap-4">
             <nav className="flex flex-col gap-1">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.href.substring(1);
+
                 return (
                   <a
                     key={link.name}
@@ -191,12 +204,14 @@ export default function Navbar({ onOpenCv }: NavbarProps) {
                     }`}
                   >
                     <span>{link.name}</span>
+
                     <ArrowRight className="w-4 h-4 text-slate-500" />
                   </a>
                 );
               })}
             </nav>
 
+            {/* Mobile CV Button */}
             <div className="pt-3 border-t border-slate-800 flex flex-col gap-2.5">
               <button
                 type="button"
