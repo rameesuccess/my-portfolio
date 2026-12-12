@@ -226,7 +226,6 @@ html[data-theme="light"] {
     transparent 70%
   );
 
-  filter: blur(75px);
   animation: backgroundGlow 10s ease-in-out infinite alternate;
 }
 
@@ -440,17 +439,6 @@ html[data-theme="light"] {
   }
 }
 
-@keyframes portfolioFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-9px);
-  }
-}
-
 @keyframes skills-marquee-scroll {
   from {
     transform: translateX(0);
@@ -480,44 +468,31 @@ html[data-theme="light"] {
 }
 
 /* =========================================
-   13. FLOATING CARDS
-========================================= */
-
-.portfolio-float-card {
-  animation-name: portfolioFloat;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-
-/* =========================================
-   14. SKILLS CONTINUOUS ANIMATION
+   13. SKILLS CONTINUOUS ANIMATION
 ========================================= */
 
 .skills-marquee-track {
   animation: skills-marquee-scroll 30s linear infinite alternate;
-  will-change: transform;
 }
 
 .skills-marquee:hover .skills-marquee-track {
-  animation-play-state: pausedt;
+  animation-play-state: paused;
 }
 
 /* =========================================
-   15. LEARNING JOURNEY ANIMATION
+   14. LEARNING JOURNEY ANIMATION
 ========================================= */
 
 .journey-marquee-track {
   animation: journey-marquee-scroll 30s linear infinite alternate-reverse;
-  will-change: transform;
 }
 
 .journey-marquee:hover .journey-marquee-track {
-  animation-play-state: pausedr;
+  animation-play-state: paused;
 }
 
 /* =========================================
-   16. RESPONSIVE DESIGN
+   15. RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 1023px) {
@@ -566,7 +541,7 @@ html[data-theme="light"] {
 }
 
 /* =========================================
-   17. ACCESSIBILITY
+   16. ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -578,7 +553,6 @@ html[data-theme="light"] {
   .hero-image-container,
   .profile-ring,
   .hero-background-glow,
-  .portfolio-float-card,
   .skills-marquee-track,
   .journey-marquee-track {
     animation: none !important;
@@ -589,23 +563,5 @@ html[data-theme="light"] {
   .hero-cv-button,
   .profile-photo {
     transition: none !important;
-  }
-}
-
-/* TEMPORARY SCROLL PERFORMANCE TEST */
-
-@media (min-width: 641px) {
-  .hero-background-glow {
-    animation: none;
-    filter: none;
-  }
-
-  .profile-ring {
-    animation: none;
-  }
-
-  .skills-marquee-track,
-  .journey-marquee-track {
-    animation-play-state: paused;
   }
 }

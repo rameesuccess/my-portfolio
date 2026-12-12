@@ -3,6 +3,16 @@ import { Menu, X, Download, ArrowRight, Sun, Moon } from "lucide-react";
 
 import { downloadCVFile } from "../utils/cvDownload";
 
+const navLinks = [
+  { name: "Home", id: "home" },
+  { name: "About", id: "about" },
+  { name: "Skills", id: "skills" },
+  { name: "Projects", id: "projects" },
+  { name: "Education", id: "education" },
+  { name: "Learning Journey", id: "journey" },
+  { name: "Contact", id: "contact" },
+];
+
 interface NavbarProps {
   onOpenCv?: () => void;
   theme: "dark" | "light";
@@ -20,38 +30,45 @@ export default function Navbar({
 
   const isDark = theme === "dark";
 
-  const navLinks = [
-    { name: "Home", id: "home" },
-    { name: "About", id: "about" },
-    { name: "Skills", id: "skills" },
-    { name: "Projects", id: "projects" },
-    { name: "Education", id: "education" },
-    { name: "Learning Journey", id: "journey" },
-    { name: "Contact", id: "contact" },
-  ];
-
-  // Track scrolling and the active section
+  // Observe the active section instead of reading every section on each scroll.
   useEffect(() => {
+    let hasScrolled = window.scrollY > 30;
+    const sections = navLinks
+      .map(({ id }) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (first, second) =>
+              first.boundingClientRect.top - second.boundingClientRect.top,
+          );
+        const activeId = visibleSections[0]?.target.id;
+
+        if (activeId) setActiveSection(activeId);
+      },
+      { rootMargin: "-25% 0px -65% 0px" },
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      const nextHasScrolled = window.scrollY > 30;
+      if (nextHasScrolled === hasScrolled) return;
 
-      let currentSection = "home";
-
-      navLinks.forEach((link) => {
-        const section = document.getElementById(link.id);
-
-        if (section && window.scrollY >= section.offsetTop - 150) {
-          currentSection = link.id;
-        }
-      });
-
-      setActiveSection(currentSection);
+      hasScrolled = nextHasScrolled;
+      setIsScrolled(nextHasScrolled);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    setIsScrolled(hasScrolled);
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      sectionObserver.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   // Prevent background scrolling when mobile menu is open
@@ -115,7 +132,7 @@ export default function Navbar({
 
   return (
     <header
-      className={`fixed left-0 top-0 z-50 w-full border-b backdrop-blur-xl transition-all duration-300 ${headerStyle}`}
+      className={`fixed left-0 top-0 z-50 w-full border-b backdrop-blur-sm transition-all duration-300 ${headerStyle}`}
     >
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
         {/* Brand */}

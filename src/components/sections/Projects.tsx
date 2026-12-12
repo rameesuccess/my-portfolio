@@ -52,9 +52,21 @@ export default function Projects() {
       />
 
       {/* Orange Ambient Lighting */}
-      <div className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[350px] w-[350px] rounded-full bg-orange-500/[0.07] blur-[120px]" />
+      <div
+        className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[350px] w-[350px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(249, 115, 22, 0.07), transparent 70%)",
+        }}
+      />
 
-      <div className="pointer-events-none absolute -bottom-40 -right-40 -z-10 h-[350px] w-[350px] rounded-full bg-amber-500/[0.05] blur-[120px]" />
+      <div
+        className="pointer-events-none absolute -bottom-40 -right-40 -z-10 h-[350px] w-[350px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(245, 158, 11, 0.05), transparent 70%)",
+        }}
+      />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}

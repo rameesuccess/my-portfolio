@@ -128,7 +128,13 @@ export default function Contact() {
       }}
     >
       {/* Background Accent */}
-      <div className="absolute top-20 left-0 w-64 h-64 bg-orange-500/5 blur-[100px] rounded-full pointer-events-none" />
+      <div
+        className="pointer-events-none absolute left-0 top-20 h-64 w-64"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(249, 115, 22, 0.05), transparent 70%)",
+        }}
+      />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
