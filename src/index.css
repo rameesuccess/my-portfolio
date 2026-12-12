@@ -495,12 +495,12 @@ html[data-theme="light"] {
 ========================================= */
 
 .skills-marquee-track {
-  animation: skills-marquee-scroll 55s linear infinite;
+  animation: skills-marquee-scroll 30s linear infinite alternate;
   will-change: transform;
 }
 
 .skills-marquee:hover .skills-marquee-track {
-  animation-play-state: paused;
+  animation-play-state: pausedt;
 }
 
 /* =========================================
@@ -508,12 +508,12 @@ html[data-theme="light"] {
 ========================================= */
 
 .journey-marquee-track {
-  animation: journey-marquee-scroll 65s linear infinite;
+  animation: journey-marquee-scroll 30s linear infinite alternate-reverse;
   will-change: transform;
 }
 
 .journey-marquee:hover .journey-marquee-track {
-  animation-play-state: paused;
+  animation-play-state: pausedr;
 }
 
 /* =========================================
@@ -589,5 +589,23 @@ html[data-theme="light"] {
   .hero-cv-button,
   .profile-photo {
     transition: none !important;
+  }
+}
+
+/* TEMPORARY SCROLL PERFORMANCE TEST */
+
+@media (min-width: 641px) {
+  .hero-background-glow {
+    animation: none;
+    filter: none;
+  }
+
+  .profile-ring {
+    animation: none;
+  }
+
+  .skills-marquee-track,
+  .journey-marquee-track {
+    animation-play-state: paused;
   }
 }

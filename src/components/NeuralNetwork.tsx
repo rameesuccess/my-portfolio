@@ -133,7 +133,7 @@ export default function NeuralNetwork() {
 
             context.beginPath();
             context.arc(pulseX, pulseY, 3, 0, Math.PI * 2);
-            context.fillStyle = `rgba(255, 190, 100, ${Math.min(opacity * 2.5, 1)})`;
+            context.fillStyle = `rgba(100, 1000, 100, ${Math.min(opacity * 2.5, 1)})`;
             context.shadowBlur = 20;
             context.shadowColor = "#ff8c00";
             context.fill();
