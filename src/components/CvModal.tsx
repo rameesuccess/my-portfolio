@@ -113,7 +113,7 @@ export default function CvModal({ isOpen, onClose }: CvModalProps) {
         {/* PDF Preview */}
         <div className="flex-1 overflow-hidden bg-[#080c15]">
           <iframe
-            src="/Remedan_Usleyman_CV.pdf#toolbar=0&navpanes=0"
+            src={`${import.meta.env.BASE_URL}Remedan_Usleyman_CV.pdf#toolbar=0&navpanes=0`}
             title="Remedan Usleyman CV"
             className="h-full min-h-[70vh] w-full border-0 bg-white"
           />

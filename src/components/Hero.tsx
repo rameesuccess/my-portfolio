@@ -101,7 +101,7 @@ export default function Hero({ onOpenCv }: HeroProps) {
 
               <div className="profile-photo-frame">
                 <img
-                  src="/profile-photo.jpg"
+                  src={`${import.meta.env.BASE_URL}profile-photo.jpg`}
                   alt="Remedan Usleyman - Aspiring Full-Stack Developer"
                   className="profile-photo"
                   loading="eager"

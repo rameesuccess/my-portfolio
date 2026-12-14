@@ -20,7 +20,7 @@ export const projects: Project[] = [
 
     technologies: ["React", "TypeScript", "Chakra UI", "Axios", "RAWG API"],
 
-    image: "/images/projects/gamehubsp.jpg",
+    image: `${import.meta.env.BASE_URL}images/projects/gamehubsp.jpg`,
 
     imageAlt: "Game Hub application showing game discovery cards",
 
@@ -39,7 +39,7 @@ export const projects: Project[] = [
 
     technologies: ["HTML", "CSS", "Javascript"],
 
-    image: "/images/projects/expensetr.jpg",
+    image: `${import.meta.env.BASE_URL}images/projects/expensetr.jpg`,
 
     imageAlt: "Expense Tracker dashboard showing financial statistics",
   },
@@ -56,7 +56,7 @@ export const projects: Project[] = [
 
     technologies: ["HTML", "CSS", "JavaScript"],
 
-    image: "/images/projects/todo.jpg",
+    image: `${import.meta.env.BASE_URL}images/projects/todo.jpg`,
 
     imageAlt: "Smart To-Do List dashboard",
 
