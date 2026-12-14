@@ -1,4 +1,5 @@
 import { CheckCircle2, Clock, Target } from "lucide-react";
+import useAutoScroll from "../hooks/useAutoScroll";
 
 type StepState = "completed" | "current" | "upcoming";
 
@@ -101,8 +102,78 @@ const statusLabels: Record<StepState, string> = {
 };
 
 export default function LearningJourney() {
-  // Duplicate the steps for continuous scrolling.
-  const movingSteps = [...steps, ...steps];
+  const {
+    containerRef,
+    handleMouseEnter,
+    handleMouseLeave,
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerUp,
+    handleTouchStart,
+    handleTouchEnd,
+  } = useAutoScroll(30);
+
+  // Render the cards
+  const renderCards = (duplicate = false) =>
+    steps.map((step) => {
+      const isCompleted = step.state === "completed";
+      const isCurrent = step.state === "current";
+
+      const StatusIcon = isCompleted
+        ? CheckCircle2
+        : isCurrent
+          ? Clock
+          : Target;
+
+      return (
+        <article
+          key={`${duplicate ? "duplicate-" : ""}${step.number}`}
+          className={`w-[245px] shrink-0 rounded-xl border p-3.5 transition-all duration-300 sm:w-[260px] ${
+            isCurrent
+              ? "border-amber-500/40 bg-[var(--card-bg)] shadow-md shadow-amber-500/5"
+              : isCompleted
+                ? "border-[var(--border-color)] bg-[var(--card-bg)] hover:border-orange-500/40"
+                : "border-[var(--border-color)] bg-[var(--card-bg)] opacity-75 hover:opacity-100"
+          }`}
+        >
+          {/* Card Header */}
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <span className="font-mono text-[9px] font-bold tracking-wider text-[var(--text-muted)]">
+              PHASE {step.number}
+            </span>
+
+            <span
+              className={`flex items-center gap-1 rounded-md border px-1.5 py-1 text-[9px] ${statusStyles[step.state]}`}
+            >
+              <StatusIcon className="h-3 w-3" />
+              {statusLabels[step.state]}
+            </span>
+          </div>
+
+          {/* Title */}
+          <h3 className="mb-2 min-h-[34px] text-[13px] font-bold leading-snug text-[var(--text-primary)]">
+            {step.title}
+          </h3>
+
+          {/* Description */}
+          <p className="mb-3 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+            {step.description}
+          </p>
+
+          {/* Skills */}
+          <div className="flex flex-wrap gap-1 border-t border-[var(--border-color)] pt-2.5">
+            {step.skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-md border border-[var(--border-color)] bg-[var(--section-bg)] px-1.5 py-1 text-[9px] text-[var(--text-secondary)]"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </article>
+      );
+    });
 
   return (
     <section
@@ -144,68 +215,27 @@ export default function LearningJourney() {
       </div>
 
       {/* Continuous Moving Timeline */}
-      <div className="journey-marquee relative z-10 w-full overflow-hidden">
-        <div className="journey-marquee-track flex w-max gap-3 px-1">
-          {movingSteps.map((step, index) => {
-            const isCompleted = step.state === "completed";
-            const isCurrent = step.state === "current";
+      <div
+        ref={containerRef}
+        className="marquee-scroll-container relative z-10 w-full"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+      >
+        <div className="flex w-max">
+          {/* Original Cards */}
+          <div className="flex shrink-0 gap-3 px-1">{renderCards()}</div>
 
-            const StatusIcon = isCompleted
-              ? CheckCircle2
-              : isCurrent
-                ? Clock
-                : Target;
-
-            return (
-              <article
-                key={`${step.number}-${index}`}
-                aria-hidden={index >= steps.length ? true : undefined}
-                className={`w-[245px] shrink-0 rounded-xl border p-3.5 transition-all duration-300 sm:w-[260px] ${
-                  isCurrent
-                    ? "border-amber-500/40 bg-[var(--card-bg)] shadow-md shadow-amber-500/5"
-                    : isCompleted
-                      ? "border-[var(--border-color)] bg-[var(--card-bg)] hover:border-orange-500/40"
-                      : "border-[var(--border-color)] bg-[var(--card-bg)] opacity-75 hover:opacity-100"
-                }`}
-              >
-                {/* Card Header */}
-                <div className="mb-2.5 flex items-center justify-between gap-2">
-                  <span className="font-mono text-[9px] font-bold tracking-wider text-[var(--text-muted)]">
-                    PHASE {step.number}
-                  </span>
-
-                  <span
-                    className={`flex items-center gap-1 text-[9px] ${statusStyles[step.state]}`}
-                  >
-                    <StatusIcon className="h-3 w-3" />
-                    {statusLabels[step.state]}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="mb-2 min-h-[34px] text-[13px] font-bold leading-snug text-[var(--text-primary)]">
-                  {step.title}
-                </h3>
-
-                {/* Description */}
-                <p className="mb-3 text-[11px] leading-relaxed text-[var(--text-secondary)]">
-                  {step.description}
-                </p>
-
-                {/* Skills */}
-                <div className="flex flex-wrap gap-1 border-t border-[var(--border-color)] pt-2.5">
-                  {step.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-md border border-[var(--border-color)] bg-[var(--section-bg)] px-1.5 py-1 text-[9px] text-[var(--text-secondary)]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
+          {/* Duplicate Cards */}
+          <div className="flex shrink-0 gap-3 px-1" aria-hidden="true">
+            {renderCards(true)}
+          </div>
         </div>
       </div>
 

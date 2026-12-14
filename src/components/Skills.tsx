@@ -1,5 +1,5 @@
 import { Layout, Server, Database, Code, Terminal } from "lucide-react";
-
+import useAutoScroll from "../hooks/useAutoScroll";
 type SkillStatus = "practical" | "learning" | "exploring";
 
 interface Skill {
@@ -100,9 +100,18 @@ const statusLabels: Record<SkillStatus, string> = {
 };
 
 export default function Skills() {
-  // Duplicate categories to create continuous scrolling.
   const movingCategories = [...skillCategories, ...skillCategories];
 
+  const {
+    containerRef,
+    handleMouseEnter,
+    handleMouseLeave,
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerUp,
+    handleTouchStart,
+    handleTouchEnd,
+  } = useAutoScroll(30);
   return (
     <section
       id="skills"
@@ -158,59 +167,123 @@ export default function Skills() {
       </div>
 
       {/* Continuous Automatic Skills Animation */}
-      <div className="skills-marquee relative z-10 w-full overflow-hidden">
-        <div className="skills-marquee-track flex w-max gap-3 px-1">
-          {movingCategories.map((category, index) => {
-            const Icon = category.icon;
+      <div
+        ref={containerRef}
+        className="marquee-scroll-container relative z-10 w-full"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <div className="flex w-max">
+          <div className="flex shrink-0 gap-3 px-1">
+            {movingCategories.map((category, index) => {
+              const Icon = category.icon;
 
-            return (
-              <article
-                key={`${category.id}-${index}`}
-                aria-hidden={index >= skillCategories.length ? true : undefined}
-                className="w-[245px] shrink-0 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:shadow-lg hover:shadow-orange-500/5 sm:w-[260px]"
-              >
-                {/* Category Header */}
-                <div className="mb-2 flex items-center gap-2">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-orange-500/20 bg-orange-500/10">
-                    <Icon className="h-4 w-4 text-[var(--accent)]" />
+              return (
+                <article
+                  key={`${category.id}-${index}`}
+                  aria-hidden={
+                    index >= skillCategories.length ? true : undefined
+                  }
+                  className="w-[245px] shrink-0 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:shadow-lg hover:shadow-orange-500/5 sm:w-[260px]"
+                >
+                  {/* Category Header */}
+                  <div className="mb-2 flex items-center gap-2">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-orange-500/20 bg-orange-500/10">
+                      <Icon className="h-4 w-4 text-[var(--accent)]" />
+                    </div>
+
+                    <h3 className="text-xs font-bold leading-snug text-[var(--text-primary)]">
+                      {category.title}
+                    </h3>
                   </div>
 
-                  <h3 className="text-xs font-bold leading-snug text-[var(--text-primary)]">
-                    {category.title}
-                  </h3>
-                </div>
+                  {/* Description */}
+                  <p className="mb-3 text-[10px] leading-relaxed text-[var(--text-secondary)]">
+                    {category.description}
+                  </p>
 
-                {/* Description */}
-                <p className="mb-3 text-[10px] leading-relaxed text-[var(--text-secondary)]">
-                  {category.description}
-                </p>
+                  {/* Skills */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill.name}
+                        title={statusLabels[skill.status]}
+                        className={`rounded-md border px-1.5 py-1 text-[9px] font-medium ${statusStyles[skill.status]}`}
+                      >
+                        {skill.name}
+                      </span>
+                    ))}
+                  </div>
 
-                {/* Skills */}
-                <div className="flex flex-wrap gap-1.5">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill.name}
-                      title={statusLabels[skill.status]}
-                      className={`rounded-md border px-1.5 py-1 text-[9px] font-medium ${statusStyles[skill.status]}`}
-                    >
-                      {skill.name}
+                  {/* Category Footer */}
+                  <div className="mt-3 flex items-center justify-between border-t border-[var(--border-color)] pt-2">
+                    <span className="text-[9px] text-[var(--text-muted)]">
+                      {category.skills.length} Skills
                     </span>
-                  ))}
-                </div>
 
-                {/* Category Footer */}
-                <div className="mt-3 flex items-center justify-between border-t border-[var(--border-color)] pt-2">
-                  <span className="text-[9px] text-[var(--text-muted)]">
-                    {category.skills.length} Skills
-                  </span>
+                    <span className="text-[9px] font-medium uppercase tracking-wider text-[var(--accent)]">
+                      Technical
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
 
-                  <span className="text-[9px] font-medium uppercase tracking-wider text-[var(--accent)]">
-                    Technical
-                  </span>
-                </div>
-              </article>
-            );
-          })}
+          <div className="flex shrink-0 gap-3 px-1" aria-hidden="true">
+            {skillCategories.map((category) => {
+              const Icon = category.icon;
+
+              return (
+                <article
+                  key={category.id}
+                  className="w-[245px] shrink-0 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:shadow-lg hover:shadow-orange-500/5 sm:w-[260px]"
+                >
+                  <div className="mb-2 flex items-center gap-2">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-orange-500/20 bg-orange-500/10">
+                      <Icon className="h-4 w-4 text-[var(--accent)]" />
+                    </div>
+
+                    <h3 className="text-xs font-bold leading-snug text-[var(--text-primary)]">
+                      {category.title}
+                    </h3>
+                  </div>
+
+                  <p className="mb-3 text-[10px] leading-relaxed text-[var(--text-secondary)]">
+                    {category.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill.name}
+                        title={statusLabels[skill.status]}
+                        className={`rounded-md border px-1.5 py-1 text-[9px] font-medium ${statusStyles[skill.status]}`}
+                      >
+                        {skill.name}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between border-t border-[var(--border-color)] pt-2">
+                    <span className="text-[9px] text-[var(--text-muted)]">
+                      {category.skills.length} Skills
+                    </span>
+
+                    <span className="text-[9px] font-medium uppercase tracking-wider text-[var(--accent)]">
+                      Technical
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

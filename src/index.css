@@ -439,26 +439,6 @@ html[data-theme="light"] {
   }
 }
 
-@keyframes skills-marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(calc(-50% - 10px));
-  }
-}
-
-@keyframes journey-marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(calc(-50% - 6px));
-  }
-}
-
 /* =========================================
    12. PROJECT ANIMATION
 ========================================= */
@@ -466,31 +446,27 @@ html[data-theme="light"] {
 .animate-projects {
   animation: projectsEntrance 0.4s ease-out both;
 }
+/* Interactive horizontal scrolling */
 
-/* =========================================
-   13. SKILLS CONTINUOUS ANIMATION
-========================================= */
+.marquee-scroll-container {
+  overflow-x: auto;
+  overflow-y: hidden;
 
-.skills-marquee-track {
-  animation: skills-marquee-scroll 30s linear infinite alternate;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  cursor: grab;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
 }
 
-.skills-marquee:hover .skills-marquee-track {
-  animation-play-state: paused;
+.marquee-scroll-container::-webkit-scrollbar {
+  display: none;
 }
 
-/* =========================================
-   14. LEARNING JOURNEY ANIMATION
-========================================= */
-
-.journey-marquee-track {
-  animation: journey-marquee-scroll 30s linear infinite alternate-reverse;
+.marquee-scroll-container:active {
+  cursor: grabbing;
 }
-
-.journey-marquee:hover .journey-marquee-track {
-  animation-play-state: paused;
-}
-
 /* =========================================
    15. RESPONSIVE DESIGN
 ========================================= */
